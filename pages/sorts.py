@@ -47,7 +47,7 @@ def quick_sort(a: list[Number]) -> tuple[list[Number], int, int]:
         left, right = stack.pop()
         if left >= right:
             continue
-        middle = (left + right) // 2
+        middle = random.randint(left, right)
         if middle != right:
             a[middle], a[right] = a[right], a[middle]
             swaps += 1
@@ -224,12 +224,11 @@ def bubble_frames(values: list[int]):
     return frames
 
 
-
-
 st.set_page_config(page_title="Sorting Lab", layout="wide")
-st.sidebar.page_link("app.py", label="Home")
-st.sidebar.page_link("pages/sorts.py", label="Работа_Максима_Копылова")
-st.title("Sorting Lab")
+st.sidebar.page_link("app.py", label="Главная")
+st.sidebar.page_link("pages/sorts.py", label="ИДЗ 1 · Сортировки")
+st.sidebar.page_link("pages/strings_dp.py", label="ИДЗ 2 · Строки и ДП")
+st.title(":blue[Sorting Lab]")
 
 tab1, tab2, tab3 = st.tabs(["Проверка", "Эксперимент", "Шаги пузырька"])
 
@@ -291,16 +290,8 @@ with tab2:
         kind = st.selectbox("Данные на графике", list(dict.fromkeys(r["Данные"] for r in rows)))
         scale = st.radio("Масштаб", ["Линейный", "Log-Log"], horizontal=True)
         fitted = st.checkbox("Теоретическая аппроксимация", value=True)
-        st.plotly_chart(results_chart(rows, kind, scale, fitted), use_container_width=True)
-        st.dataframe(rows, hide_index=True, use_container_width=True)
-        import csv
-        import io
-        output = io.StringIO()
-        writer = csv.DictWriter(output, fieldnames=list(rows[0]))
-        writer.writeheader()
-        writer.writerows(rows)
-        st.download_button("Скачать CSV", output.getvalue().encode("utf-8-sig"),
-                           "measurements.csv", "text/csv")
+        st.plotly_chart(results_chart(rows, kind, scale, fitted), width="stretch")
+        st.dataframe(rows, hide_index=True, width="stretch")
 
 with tab3:
     n = st.slider("Число элементов", 20, 30, 20)
@@ -311,4 +302,4 @@ with tab3:
               for i in range(n)]
     fig = go.Figure(go.Bar(x=list(range(n)), y=values, marker_color=colors))
     fig.update_layout(xaxis_title="Индекс", yaxis_title="Значение")
-    st.plotly_chart(fig, use_container_width=True)
+    st.plotly_chart(fig, width="stretch")

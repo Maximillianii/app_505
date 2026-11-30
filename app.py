@@ -1,28 +1,18 @@
-import streamlit as st 
+import streamlit as st
 
-st.sidebar.page_link("pages/sorts.py", label="Работа_Максима_Копылова")
-st.sidebar.page_link("app.py", label="Home")
-st.title(':red[Hello, world!]')
+st.set_page_config(page_title="Алгоритмы и структуры данных", layout="wide")
+st.sidebar.page_link("app.py", label="Главная")
+st.sidebar.page_link("pages/sorts.py", label="ИДЗ 1 · Сортировки")
+st.sidebar.page_link("pages/strings_dp.py", label="ИДЗ 2 · Строки и ДП")
 
-st.markdown(
-    'Хей, все привет, это приложение 505 группы!')
-
-st.markdown(
-    ' Да, да, это :violet[полноценный сайт] (вы можете открыть его со своего интернета)'
-)
-
-st.markdown(
-    'Автор: ***:blue[Копылов Максим]***, между прочим сделал сам, *без* помощи **нейросетей** '
-)
-
-st.divider()
-
-st.subheader('Что же тут будет?')
-
-st.markdown(
-    'Я планирую сделать несколько разделов, полезных для нашей группы: :green[интерактивное расписание], где будут пометки о предстоящих сдачах/кр, возможность загружать :violet[свои файлы] (например, лабы), :orange[полезные материалы] по предметам, что-то по :red[алгосам?]'
-)
-
-st.markdown(
-    'Также я выложу код на гитхаб, чтобы ***:rainbow[все]*** могли редактировать сайт (это будет коллективный проект, на который каждый сможет повлиять!)'
-)
+st.caption("МАКСИМ КОПЫЛОВ · ГРУППА Б06-505")
+st.title("Алгоритмы и структуры данных")
+left, right = st.columns(2)
+with left, st.container(border=True):
+    st.subheader(":blue[01 · Сортировки]")
+    st.write("Глупая сортировка, пузырёк, QuickSort и Bitonic GPU.")
+    st.page_link("pages/sorts.py", label="Открыть Sorting Lab")
+with right, st.container(border=True):
+    st.subheader(":violet[02 · Строки и динамическое программирование]")
+    st.write("LCS и Хиршберг")
+    st.page_link("pages/strings_dp.py", label="Открыть Dynamic Lab")
