@@ -10,7 +10,6 @@ st.sidebar.page_link("app.py", label="Главная")
 st.sidebar.page_link("pages/sorts.py", label="ИДЗ 1 · Сортировки")
 st.sidebar.page_link("pages/strings_dp.py", label="ИДЗ 2 · Строки и ДП")
 st.title(":violet[Строки и динамическое программирование]")
-st.caption("LCS и Хиршберг находят общую подпоследовательность: порядок символов сохраняется, пропуски разрешены.")
 
 source = st.radio("Откуда взять строки", ["Ввести самостоятельно", "Создать случайные"], horizontal=True)
 with st.form("inputs"):

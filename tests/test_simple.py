@@ -4,6 +4,10 @@ import unittest
 from algorithms import hirschberg, last_row, lcs
 
 
+# Скатано с нейронки
+
+
+
 class AlgorithmTests(unittest.TestCase):
     def check(self, a, b, length):
         for algorithm in (lcs, hirschberg):
